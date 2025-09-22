@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@4.12.13/dist/full.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap");
+      .lato-regular {
+        font-family: "Lato", sans-serif;
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+  </head>
+  <body class="lato-regular">
+    <header class="container mx-auto px-4 md:px-10 mt-8">
+      <!-- NAV-Bar -->
+      <nav class="flex justify-between items-center">
+        <div class="flex gap-3">
+          <img src="./images/logo.webp" alt="logo" class="w-10" />
+          <h3 class="font-bold text-3xl">Peddy</h3>
+        </div>
+        <!-- ul -->
+        <ul class="md:flex gap-7 text-[#131313] hidden">
+          <li>Home</li>
+          <li>Shop</li>
+          <li>Contact</li>
+        </ul>
+
+        <div class="flex gap-0 items-center">
+          <i class="fa-solid fa-bars w-10 md:hidden"></i>
+          <img
+            src="https://img.icons8.com/?size=100&id=7820&format=png"
+            class="w-10"
+            alt=""
+          />
+        </div>
+      </nav>
+    </header>
+    <!-- Main -->
+    <main class="container mx-auto px-4 md:px-10">
+      <!-- Banner -->
+      <section
+        class="mx-auto px-[3vw] md:px-[10vw] flex flex-col items-center gap-3 mt-10 text-center"
+      >
+        <h4 class="text-[rgba(19,19,19,0.6)] font-bold">
+          Bringing Families Together <span class="text-black">❤️‍🔥</span>
+        </h4>
+        <h1
+          class="text-[rgba(19,19,19)] md:text-5xl lg:text-6xl text-3xl font-black"
+        >
+          Your Path to Adoption Starts Here
+        </h1>
+        <p class="text-[#131313] text-sm">
+          Pet adoption gives animals a second chance at life and fills homes
+          with love. By adopting, you're saving a life and gaining a loyal
+          companion.Adopting a pet brings unconditional love and joy into your
+          life while providing a forever home for an animal in need
+        </p>
+        <a class="btn bg-[#0E7A81] text-white" id="view-more-btn">View More</a>
+        <img src="./images/pet.webp" alt="" />
+      </section>
+      <!-- Pet as best friend -->
+      <section class="text-center px-4 md:px-40 space-y-5" id="adopt-your-bf">
+        <h3 class="font-black lg:text-4xl md:text-3xl text-2xl">
+          Adopt your Best Friend
+        </h3>
+        <p class="text-[rgba(19,19,19,0.7)] text-sm">
+          Pet adoption offers a loving home to an animal in need and helps
+          reduce shelter overpopulation. It's a compassionate choice that brings
+          endless joy and companionship to both pet and owner.
+        </p>
+      </section>
+      <!-- categories -->
+      <section
+        id="pet-category"
+        class="grid grid-cols-2 md:grid-cols-4 md:gap-8 gap-4 mt-10 justify-center"
+      ></section>
+      <section class="flex justify-between my-10 items-center">
+        <h2 class="md:text-2xl font-bold">Best Deal For you</h2>
+        <button class="btn bg-[rgb(14,122,129)] text-white" id="sort-btn">
+          Sort by Price
+        </button>
+      </section>
+      <!--All Pet lists  -->
+      <div class="flex justify-center items-start hidden" id="loading-pets">
+        <span class="loading loading-bars loading-lg min-h-[50vh]"></span>
+      </div>
+      <section id="all-pet-info-section" class="grid grid-cols-4">
+        <div
+          class="col-span-3 grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-5"
+          id="all-pet-info"
+        ></div>
+        <div class="col-span-1 border rounded-xl ml-5 p-3" id="liked-pet-div">
+          <div
+            class="grid gap-2 grid-cols-1 md:grid-cols-2"
+            id="liked-pet"
+          ></div>
+        </div>
+      </section>
+    </main>
+    <!-- Modal -->
+    <!-- Open the modal using ID.showModal() method -->
+
+    <!-- Modal Structure -->
+    <div id="modalContainer" class="modal">
+      <div class="modal-box space-y-2 flex flex-col items-center">
+        <img
+          src="data:image/png;base64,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"
+          alt="Handshake Image"
+          class="h-16 w-16"
+        />
+        <h3 class="text-3xl font-black">Congrats!</h3>
+        <p class="font-bold text-xl text-center">
+          Adoption process is starting for your pet.
+        </p>
+        <p id="countdown" class="text-5xl font-black">3</p>
+      </div>
+    </div>
+
+    <dialog id="my_modal_1" class="modal">
+      <div class="modal-box">
+        <div id="modal-information"></div>
+        <div class="modal-action">
+          <form method="dialog">
+            <!-- if there is a button in form, it will close the modal -->
+            <button
+              class="btn bg-[rgba(14,122,129,0.1)] text-[rgb(14,121,129)]"
+            >
+              Close
+            </button>
+          </form>
+        </div>
+      </div>
+    </dialog>
+
+    <footer
+      class="footer grid md:grid-cols-2 grid-cols-1 bg-[#131313] text-neutral-content p-16 mt-20 text-[rgba(255,255,255,0.6)]"
+    >
+      <nav>
+        <h6 class="footer-title flex gap-2 items-center text-white text-lg">
+          <img src="./images/logo.webp" alt="" />
+          <p class="text-3xl">Peddy</p>
+        </h6>
+        <a class="link link-hover">Location: av. Washington 165, NY CA 54003</a>
+        <a class="link link-hover">Phone: +31 85 964 47 25</a>
+        <a class="link link-hover">Email: info@yourdomain.com</a>
+        <a class="link link-hover">Openings hours: 9.00 AM - 5.00 PM</a>
+        <div class="flex h-6 gap-2">
+          <img
+            src="https://img.icons8.com/?size=96&id=114441&format=png"
+            alt=""
+          />
+          <img
+            src="https://img.icons8.com/?size=100&id=6Fsj3rv2DCmG&format=png"
+            class="bg-white rounded-lg"
+            alt=""
+          />
+          <img
+            src="https://img.icons8.com/?size=96&id=19318&format=png"
+            alt=""
+          />
+          <img
+            src="https://img.icons8.com/?size=96&id=32323&format=png"
+            alt=""
+          />
+        </div>
+      </nav>
+
+      <nav>
+        <h6 class="text-white text-lg">Useful Links</h6>
+        <a class="link link-hover">Home</a>
+        <a class="link link-hover">About Us</a>
+        <a class="link link-hover">Animals</a>
+        <a class="link link-hover">Foundation</a>
+        <a class="link link-hover">Contact</a>
+      </nav>
+      <nav>
+        <h6 class="text-white text-lg">Drop a Message</h6>
+        <input
+          type="text"
+          class="bg-[rgba(255,255,255,0.05)] rounded-md p-2"
+          placeholder="Enter Your Email"
+        />
+        <button
+          class="bg-[#0E7A81] px-6 text-white border-none w-full py-2 rounded-md"
+        >
+          Subscribe
+        </button>
+      </nav>
+    </footer>
+
+    <!-- JS -->
+    <script src="./js/pet.js"></script>
+  </body>
+</html>
